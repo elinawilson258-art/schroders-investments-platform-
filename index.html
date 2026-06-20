@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schroders Investments | Institutional Asset Management</title>
+    <meta name="description" content="Welcome to Schroders Investments. Premium active wealth management, private assets, and alternative investment options.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Lucide Icons for Financial & System elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="bg-blue-600 p-2.5 rounded text-white flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-slate-900 tracking-tight block">Schroders</span>
+                        <span class="text-xs tracking-widest text-blue-600 uppercase font-semibold block -mt-1">Investments</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu Links -->
+                <nav class="hidden xl:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#" onclick="navigateTo('home')" class="hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#" onclick="navigateTo('about')" class="hover:text-blue-600 transition-colors">About Us</a>
+                    <a href="#" onclick="navigateTo('services')" class="hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#" onclick="navigateTo('plans')" class="hover:text-blue-600 transition-colors">Investment Plans</a>
+                    <a href="#" onclick="navigateTo('faq')" class="hover:text-blue-600 transition-colors">FAQ</a>
+                    <a href="#" onclick="navigateTo('blog')" class="hover:text-blue-600 transition-colors">Blog</a>
+                    <a href="#" onclick="navigateTo('contact')" class="hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Auth Action Buttons -->
+                <div class="hidden xl:flex items-center space-x-4">
+                    <button onclick="navigateTo('login')" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Client Login</button>
+                    <button onclick="navigateTo('register')" class="bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded shadow-sm hover:bg-blue-700 transition-colors">Open Account</button>
+                    <button onclick="navigateTo('dashboard')" class="border border-blue-600 text-blue-600 text-sm font-semibold px-4 py-2.5 rounded hover:bg-blue-50 transition-colors flex items-center space-x-1">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Portal</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="xl:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 p-2 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Panel Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">Home</a>
+            <a href="#" onclick="navigateTo('about'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">About Us</a>
+            <a href="#" onclick="navigateTo('services'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">Services</a>
+            <a href="#" onclick="navigateTo('plans'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">Investment Plans</a>
+            <a href="#" onclick="navigateTo('faq'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">FAQ</a>
+            <a href="#" onclick="navigateTo('blog'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">Blog</a>
+            <a href="#" onclick="navigateTo('contact'); toggleMobileMenu()" class="block text-base font-medium text-slate-700 py-2">Contact Us</a>
+            <hr class="border-slate-100 my-2">
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="navigateTo('login'); toggleMobileMenu()" class="w-full text-center py-2.5 text-sm font-semibold text-slate-700 bg-slate-50 rounded">Login</button>
+                <button onclick="navigateTo('register'); toggleMobileMenu()" class="w-full text-center py-2.5 text-sm font-semibold text-white bg-blue-600 rounded">Register</button>
+            </div>
+            <button onclick="navigateTo('dashboard'); toggleMobileMenu()" class="w-full mt-3 text-center py-2.5 text-sm font-semibold text-blue-600 border border-blue-600 rounded flex items-center justify-center space-x-2">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Client Dashboard</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENT APP VIEW ROUTER PANELS -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME VIEW -->
+        <div id="view-home" class="page-view active">
+            <!-- Hero Section -->
+            <section class="relative bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white py-24 lg:py-32 overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="lg:w-2/3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-6">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Regulated Global Asset Manager
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                            Navigating Markets with <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-200">The Active Edge</span>
+                        </h1>
+                        <p class="text-lg text-slate-300 mb-10 max-w-2xl leading-relaxed">
+                            For generations, Schroders has aligned premium institutional expertise with intelligent asset management strategies, driving consistent growth in a shifting macro environment.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('plans')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded shadow-lg transition-all flex items-center justify-center space-x-2">
+                                <span>Explore Investment Plans</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="navigateTo('about')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded backdrop-blur-sm transition-all">
+                                Institutional Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Corporate Stats Grid -->
+            <section class="bg-white border-b border-slate-200 py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <div class="text-3xl lg:text-4xl font-bold text-slate-900">£823.7B</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider mt-1 font-medium">Assets Under Management</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl lg:text-4xl font-bold text-blue-600">38</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider mt-1 font-medium">Global Locations</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl lg:text-4xl font-bold text-slate-900">AAA</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider mt-1 font-medium">MSCI ESG Rating</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl lg:text-4xl font-bold text-blue-600">220+ Yrs</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider mt-1 font-medium">Financial Heritage</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Mini-Overview -->
+            <section class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="lg:flex lg:items-center lg:space-x-16">
+                        <div class="lg:w-1/2 mb-12 lg:mb-0">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">Our Mission</span>
+                            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl mb-6">Creating Prosperity Together via Active Insights</h2>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                As an active asset manager, we look at risks and market inefficiencies through unique lenses. Our scale allows us to combine global perspective with deep local expertise to deliver high structural returns.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3">
+                                    <div class="mt-1 bg-blue-100 text-blue-600 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4"></i></div>
+                                    <p class="text-sm font-medium text-slate-700">Diligent risk mitigation framework & asset tokenization safety.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="mt-1 bg-blue-100 text-blue-600 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4"></i></div>
+                                    <p class="text-sm font-medium text-slate-700">Diversification pathways covering public markets & private alternative assets.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm relative">
+                                <div class="absolute -top-4 -left-4 bg-blue-600 text-white p-3 rounded-lg shadow">
+                                    <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mt-2 mb-4">Market Outlook 2026</h3>
+                                <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                                    North American institutional surveys indicate over 79% of alternative fund managers are turning heavily toward active allocations amid continuing tech-concentration risks.
+                                </p>
+                                <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                                    <div class="flex justify-between items-center text-xs text-slate-500 font-medium mb-1">
+                                        <span>Active Portfolio Growth Threshold</span>
+                                        <span>82%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Institutional Testimonials Grid -->
+            <section class="py-20 bg-white border-t border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900">Trusted By Global Investors</h2>
+                        <p class="text-sm text-slate-500 mt-2">Hear directly from some of our leading institutional wealth clients and single family offices.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-slate-50 p-8 rounded-xl border border-slate-200/60">
+                            <div class="flex text-amber-400 mb-4"><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i></div>
+                            <p class="text-slate-600 italic text-sm leading-relaxed mb-6">"Schroders' ability to seamlessly construct private market yields alongside rapid crypto settlement configurations completely automated our multi-asset operations."</p>
+                            <div class="font-bold text-slate-900 text-sm">Marcus Vance</div>
+                            <div class="text-xs text-slate-400">Managing Director, CoreTrust Capital</div>
+                        </div>
+                        <div class="bg-slate-50 p-8 rounded-xl border border-slate-200/60">
+                            <div class="flex text-amber-400 mb-4"><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i></div>
+                            <p class="text-slate-600 italic text-sm leading-relaxed mb-6">"The absolute transparency regarding regulatory adherence and direct fund tracking provided on the customized dashboard establishes supreme asset confidence."</p>
+                            <div class="font-bold text-slate-900 text-sm">Helena Vance-Russo</div>
+                            <div class="text-xs text-slate-400">Chief Risk Officer, Russo Family Office</div>
+                        </div>
+                        <div class="bg-slate-50 p-8 rounded-xl border border-slate-200/60">
+                            <div class="flex text-amber-400 mb-4"><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i></div>
+                            <p class="text-slate-600 italic text-sm leading-relaxed mb-6">"Their modern onboarding portal coupled with robust security standards delivers the perfect marriage of historical heritage and financial innovation."</p>
+                            <div class="font-bold text-slate-900 text-sm">David Chen</div>
+                            <div class="text-xs text-slate-400">Principal Partner, Nexus Alpha Alternative</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Call To Action -->
+            <section class="bg-blue-600 text-white py-16 text-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-4">Ready to Maximize Capital Efficiencies?</h2>
+                    <p class="text-blue-100 mb-8 max-w-xl mx-auto text-sm">Establish your institutional profile or private account deployment options in under 5 minutes.</p>
+                    <button onclick="navigateTo('register')" class="bg-white text-blue-600 font-bold px-8 py-3.5 rounded shadow hover:bg-slate-50 transition-colors">Begin Strategic Deployment</button>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 2. ABOUT US VIEW -->
+        <div id="view-about" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Institutional Profile & Heritage</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Two centuries of robust market leadership, dedicated active risk governance, and client-centric value generation.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-5xl mx-auto px-4">
+                <div class="prose max-w-none text-slate-600 space-y-6 text-sm leading-relaxed">
+                    <p class="text-base text-slate-900 font-medium">Founded in 1804, Schroders represents an established multinational powerhouse overseeing over £823.7 Billion in active assets globally.</p>
+                    <p>Our operational architecture focuses on transforming market volatile stress instances into structural investment pathways. With over 6,000 specialists strategically placed across 38 global territories, we combine local field insights with an integrated multi-asset corporate network.</p>
+                    <div class="grid sm:grid-cols-2 gap-6 my-8 pt-4">
+                        <div class="p-5 border border-slate-200 rounded-lg bg-white">
+                            <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="eye" class="text-blue-600 w-4 h-4"></i> Extended Vision</h3>
+                            <p class="text-xs">Prioritizing persistent capital durability and risk mitigation milestones above volatile short-horizon variations.</p>
+                        </div>
+                        <div class="p-5 border border-slate-200 rounded-lg bg-white">
+                            <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="globe" class="text-blue-600 w-4 h-4"></i> Inclusive Innovation</h3>
+                            <p class="text-xs">Integrating structural block-settlement protocols alongside public equity tools to accelerate cross-border account agility.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 3. SERVICES VIEW -->
+        <div id="view-services" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Comprehensive Investment Services</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Broad marketplace architectures covering public distributions, digital assets, and high-yield real estate capabilities.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm">
+                        <div class="text-blue-600 mb-4 bg-blue-50 w-12 h-12 rounded-lg flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Alpha-Driven Wealth Management</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Dedicated dynamic equities tracking structural developments inside alternative technology and energy transition trends.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm">
+                        <div class="text-blue-600 mb-4 bg-blue-50 w-12 h-12 rounded-lg flex items-center justify-center"><i data-lucide="building-2" class="w-6 h-6"></i></div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Private Markets & Real Estate</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Direct commercial property allocations tailored to secure downside protection during inflationary business cycles.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm">
+                        <div class="text-blue-600 mb-4 bg-blue-50 w-12 h-12 rounded-lg flex items-center justify-center"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Digital Tokenized Alternatives</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">High-velocity multi-crypto network tracking system ensuring cross-border liquidity optimizations via top secure chains.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 4. INVESTMENT PLANS VIEW -->
+        <div id="view-plans" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Structured High-Yield Portfolios</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Select a strategy aligned with your institutional return target threshold and risk profile parameters.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Plan 1 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                        <div class="p-8 border-b border-slate-100 bg-slate-50/50">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Entry Strategy</span>
+                            <h3 class="text-xl font-bold text-slate-900">Alpha Core Bond</h3>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-4xl font-extrabold text-slate-900 tracking-tight">1.5%</span>
+                                <span class="text-slate-500 text-sm ml-1">/ Daily compounding</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow space-y-4 text-sm text-slate-600">
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Minimum Deposit:</span> <strong class="text-slate-900">$500</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Maximum Cap:</span> <strong class="text-slate-900">$9,999</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Capital Insurance:</span> <strong class="text-blue-600">Included</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Term Duration:</span> <strong class="text-slate-900">30 Operational Days</strong></div>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-t border-slate-100">
+                            <button onclick="navigateTo('login')" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-2.5 rounded text-sm transition-colors">Select Plan</button>
+                        </div>
+                    </div>
+                    <!-- Plan 2 -->
+                    <div class="bg-white border-2 border-blue-600 rounded-2xl overflow-hidden shadow-md flex flex-col relative">
+                        <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl">Most Popular</div>
+                        <div class="p-8 border-b border-slate-100 bg-blue-50/20">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Growth Tier</span>
+                            <h3 class="text-xl font-bold text-slate-900">Institutional Balanced</h3>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-4xl font-extrabold text-slate-900 tracking-tight">2.8%</span>
+                                <span class="text-slate-500 text-sm ml-1">/ Daily compounding</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow space-y-4 text-sm text-slate-600">
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Minimum Deposit:</span> <strong class="text-slate-900">$10,000</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Maximum Cap:</span> <strong class="text-slate-900">$49,999</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Capital Insurance:</span> <strong class="text-blue-600">100% Guaranteed</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Term Duration:</span> <strong class="text-slate-900">60 Operational Days</strong></div>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-t border-slate-100">
+                            <button onclick="navigateTo('login')" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-2.5 rounded text-sm transition-colors">Select Plan</button>
+                        </div>
+                    </div>
+                    <!-- Plan 3 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                        <div class="p-8 border-b border-slate-100 bg-slate-50/50">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Maximizer Allocation</span>
+                            <h3 class="text-xl font-bold text-slate-900">Sovereign Alternative</h3>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-4xl font-extrabold text-slate-900 tracking-tight">4.2%</span>
+                                <span class="text-slate-500 text-sm ml-1">/ Daily compounding</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow space-y-4 text-sm text-slate-600">
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Minimum Deposit:</span> <strong class="text-slate-900">$50,000</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Maximum Cap:</span> <strong class="text-slate-900">Unlimited Max</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Capital Insurance:</span> <strong class="text-blue-600">100% Guaranteed</strong></div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2"><span>Term Duration:</span> <strong class="text-slate-900">90 Operational Days</strong></div>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-t border-slate-100">
+                            <button onclick="navigateTo('login')" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-2.5 rounded text-sm transition-colors">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 5. CLIENT PORTAL DASHBOARD VIEW -->
+        <div id="view-dashboard" class="page-view">
+            <!-- Upper greeting stats banner -->
+            <section class="bg-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold flex items-center gap-2">
+                            <span>Welcome Back, Corporate Investor</span>
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        </h1>
+                        <p class="text-xs text-slate-400 mt-1">Secured Account Reference: #SCH-9843321-X</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="openDepositModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded shadow flex items-center space-x-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Initialize Deposit</span>
+                        </button>
+                        <button onclick="alert('Withdrawal request logged inside security vault queuing system.')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-4 py-2.5 rounded border border-slate-700">
+                            Request Payout
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Central Financial Cards -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+                <div class="grid sm:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-medium text-slate-500 uppercase">Available Capital Balance</span>
+                            <div class="bg-blue-50 text-blue-600 p-1.5 rounded"><i data-lucide="wallet" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-950" id="dash-balance">$42,850.00</div>
+                        <div class="text-xs text-slate-400 mt-1 flex items-center gap-1 text-emerald-600 font-medium">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i> Real-time ledger verified
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-medium text-slate-500 uppercase">Accrued Operational Profits</span>
+                            <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded"><i data-lucide="coins" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-950" id="dash-profits">$7,144.20</div>
+                        <div class="text-xs text-emerald-600 mt-1 flex items-center gap-0.5 font-medium">
+                            <span>+14.2% This Quarter</span>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-medium text-slate-500 uppercase">Total Active Allocations</span>
+                            <div class="bg-indigo-50 text-indigo-600 p-1.5 rounded"><i data-lucide="layers" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-950" id="dash-active">$35,000.00</div>
+                        <div class="text-xs text-slate-400 mt-1">Distributed across 2 packages</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Assets Tracking Grid -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4 text-blue-600"></i> Active Investment Allocations
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 uppercase font-semibold border-b border-slate-200">
+                                    <th class="p-4">Strategy Reference</th>
+                                    <th class="p-4">Principal Value</th>
+                                    <th class="p-4">Daily Yield</th>
+                                    <th class="p-4">Accrued To Date</th>
+                                    <th class="p-4">Progress Remaining</th>
+                                    <th class="p-4 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Institutional Balanced (#IB-771)</td>
+                                    <td class="p-4">$25,000.00</td>
+                                    <td class="p-4 text-blue-600 font-medium">2.8%</td>
+                                    <td class="p-4 text-emerald-600 font-bold">+$5,600.00</td>
+                                    <td class="p-4">
+                                        <div class="w-24 bg-slate-200 h-1.5 rounded-full"><div class="bg-blue-600 h-1.5 rounded-full" style="width: 65%"></div></div>
+                                    </td>
+                                    <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-medium text-[10px] uppercase">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Alpha Core Bond (#ACB-209)</td>
+                                    <td class="p-4">$10,000.00</td>
+                                    <td class="p-4 text-blue-600 font-medium">1.5%</td>
+                                    <td class="p-4 text-emerald-600 font-bold">+$1,544.20</td>
+                                    <td class="p-4">
+                                        <div class="w-24 bg-slate-200 h-1.5 rounded-full"><div class="bg-blue-600 h-1.5 rounded-full" style="width: 40%"></div></div>
+                                    </td>
+                                    <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-medium text-[10px] uppercase">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 6. REGISTRATION VIEW -->
+        <div id="view-register" class="page-view py-16 px-4">
+            <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-xl shadow-sm p-8">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Create Client Profile</h2>
+                    <p class="text-xs text-slate-400 mt-1">Access the global institutional multi-asset pipeline.</p>
+                </div>
+                <form onsubmit="event.preventDefault(); navigateTo('dashboard');" class="space-y-4 text-xs">
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Corporate or Full Name</label>
+                        <input type="text" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="Emmalyn">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Secure Institutional Email Address</label>
+                        <input type="email" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="investor@firm.com">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Password Configuration</label>
+                        <input type="password" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="••••••••">
+                    </div>
+                    <div class="flex items-center space-x-2 pt-1">
+                        <input type="checkbox" id="terms" required class="rounded text-blue-600">
+                        <label for="terms" class="text-slate-500">I certify structural asset declarations match legal compliance parameters.</label>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded text-sm transition-colors mt-2">Generate Account</button>
+                </form>
+                <div class="text-center mt-4 text-slate-500 text-xs">
+                    Already authenticated? <a href="#" onclick="navigateTo('login')" class="text-blue-600 font-semibold hover:underline">Log In</a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 7. LOGIN VIEW -->
+        <div id="view-login" class="page-view py-16 px-4">
+            <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-xl shadow-sm p-8">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Secure Vault Access</h2>
+                    <p class="text-xs text-slate-400 mt-1">Enter credentials to pass corporate firewall layers.</p>
+                </div>
+                <form onsubmit="event.preventDefault(); navigateTo('dashboard');" class="space-y-4 text-xs">
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Client Email Address</label>
+                        <input type="email" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="investor@firm.com">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Password Credentials</label>
+                        <input type="password" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded text-sm transition-colors mt-2">Pass Gateway Authentication</button>
+                </form>
+                <div class="text-center mt-4 text-slate-500 text-xs">
+                    New entity? <a href="#" onclick="navigateTo('register')" class="text-blue-600 font-semibold hover:underline">Open Account</a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 8. FAQ VIEW -->
+        <div id="view-faq" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Frequently Answered Queries</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Instant transparent validation guidelines for alternative multi-asset investments.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-3xl mx-auto px-4 space-y-4">
+                <div class="bg-white border border-slate-200 p-5 rounded-lg">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">How fast are alternative block capital options fully settled?</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Most allocations are processed through respective network ledgers under 3 confirmation thresholds. Once synced, earnings register automatically onto the client hub every 24 hours.</p>
+                </div>
+                <div class="bg-white border border-slate-200 p-5 rounded-lg">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Are corporate portfolios protected by insurance guarantees?</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Yes. Schroders maintains comprehensive capital liability reserves along with institutional multi-layer asset protections protecting structural values across extreme market volatile cycles.</p>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 9. BLOG VIEW -->
+        <div id="view-blog" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Corporate Market Intelligence</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Latest updates directly tracking liquidity updates and global alpha risk mitigation trends.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase font-bold text-blue-600">Private Assets Analysis • June 2026</span>
+                            <h3 class="text-base font-bold text-slate-900 mt-1 mb-2">Navigating High Valuation Volatilities via Active Framework Allocations</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">A critical drilldown into structural changes within the North American institutional landscape as corporate interest moves further toward mixed private portfolio solutions...</p>
+                            <a href="#" class="text-xs font-semibold text-blue-600 hover:underline">Read Research Briefing →</a>
+                        </div>
+                    </article>
+                    <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase font-bold text-blue-600">Strategic Tokenization • May 2026</span>
+                            <h3 class="text-base font-bold text-slate-900 mt-1 mb-2">Integrating Multi-Crypto Processing Networks with Stable Institutional Vaults</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">Exploring the security configurations behind implementing secure native settlement networks including USDT, BTC, and Ethereum to optimize multi-jurisdictional transfers...</p>
+                            <a href="#" class="text-xs font-semibold text-blue-600 hover:underline">Read Research Briefing →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- 10. CONTACT US VIEW -->
+        <div id="view-contact" class="page-view">
+            <section class="py-16 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold mb-3">Connect with Global Offices</h1>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Our specialist advisory groups remain available 24/7 to clear structural asset allocations.</p>
+                </div>
+            </section>
+            <section class="py-16 max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900 mb-4">Inquiry Deployment Routing</h2>
+                    <form onsubmit="event.preventDefault(); alert('Message successfully logged into processing framework.');" class="space-y-4 text-xs">
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">Corporate Entity Name</label>
+                            <input type="text" required class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="Emmalyn Asset Management">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">Inquiry Purpose</label>
+                            <textarea required rows="4" class="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:border-blue-600" placeholder="Describe investment volume scope..."></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded text-xs transition-colors">Deploy Secure Ticket</button>
+                    </form>
+                </div>
+                <div class="space-y-6 text-xs text-slate-600">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">London Headquarters</h4>
+                        <p>1 London Wall Place, London EC2Y 5AU, United Kingdom</p>
+                        <p class="mt-1 font-medium text-blue-600">Phone: +44 (0)20 7658 6000</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">North American Hub</h4>
+                        <p>7 Bryant Park, New York, NY 10018, United States</p>
+                    </div>
+                    <hr class="border-slate-200">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Secure Institutional Payment Channels</h4>
+                        <p class="mb-3 text-slate-500">We accept direct crypto-asset settlements for customized rapid capital allocations. Utilize the network targets inside your private client portal dashboard.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+
+    <!-- CLIENT CRYPTO INTERACTIVE DISPATCHER MODAL -->
+    <div id="deposit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-lg w-full overflow-hidden text-xs">
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider">Asset Settlement Dispatcher</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Select a validated institutional wallet ledger target.</p>
+                </div>
+                <button onclick="closeDepositModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <div class="p-6 space-y-4">
+                <!-- Dropdown network selector logic -->
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Target Crypto Asset / Network</label>
+                    <select id="crypto-selector" onchange="updateCryptoAddress()" class="w-full border border-slate-300 rounded px-3 py-2.5 bg-slate-50 font-medium text-slate-900 focus:outline-none focus:border-blue-600">
+                        <option value="btc">Bitcoin (BTC)</option>
+                        <option value="usdt_trc">USDT (TRC-20 Network)</option>
+                        <option value="eth">Ethereum (ETH / ERC-20)</option>
+                        <option value="usdt_bep">USDT (BEP-20 / BSC Network)</option>
+                    </select>
+                </div>
+
+                <!-- Display Address Field Box -->
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200/80">
+                    <span class="block text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">Target Receiver Ledger Address</span>
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="wallet-address-input" readonly class="w-full bg-white border border-slate-200 text-slate-900 font-mono text-[11px] p-2 rounded focus:outline-none" value="1HnmFGoA4UGFuMCP9DrRUpNP8x1FrGbnDC">
+                        <button onclick="copyWalletAddress()" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded shadow-sm flex items-center justify-center" title="Copy Address">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <span class="block text-[10px] text-amber-600 mt-2 font-medium">⚠️ Ensure you transmit properties exclusively over corresponding matching networks. Faulty chains trigger permanent token loss.</span>
+                </div>
+
+                <!-- Notification confirmation trigger field -->
+                <form onsubmit="event.preventDefault(); alert('Deposit dispatch proof successfully logged into security verification stack.'); closeDepositModal();" class="space-y-3 pt-2">
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Amount Committed (USD Equivalent)</label>
+                        <input type="number" required min="500" class="w-full border border-slate-300 rounded px-3 py-2" placeholder="e.g. 25000">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Transaction ID / Hash Hashproof</label>
+                        <input type="text" required class="w-full border border-slate-300 rounded px-3 py-2 font-mono" placeholder="Paste structural blockchain hash reference...">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded text-sm transition-colors shadow">Submit Payment Verification</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FLOATING LIVE CHET SIMULATION WIDGET -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleLiveChat()" class="bg-blue-600 text-white p-3.5 rounded-full shadow-xl hover:bg-blue-700 transition-transform hover:scale-105 flex items-center justify-center">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+        </button>
+        <!-- Chat Content Container Box -->
+        <div id="live-chat-box" class="hidden absolute bottom-16 right-0 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden text-xs flex-col">
+            <div class="bg-blue-600 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                    <span class="font-bold">Schroders Advisory Live Support</span>
+                </div>
+                <button onclick="toggleLiveChat()" class="text-blue-100 hover:text-white"><i data-lucide="minus" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-4 h-48 overflow-y-auto bg-slate-50 space-y-3" id="chat-messages">
+                <div class="bg-white p-2.5 rounded border border-slate-200 max-w-[85%] text-slate-700">
+                    Hello Emmalyn. Welcome to Schroders Client Services. How can we support your multi-asset deployment strategy today?
+                </div>
+            </div>
+            <div class="p-2 border-t border-slate-100 bg-white flex items-center gap-2">
+                <input type="text" id="chat-input" placeholder="Type structural message..." class="w-full border border-slate-200 rounded px-2.5 py-1.5 focus:outline-none text-slate-800">
+                <button onclick="sendChatMessage()" class="bg-blue-600 text-white p-1.5 rounded hover:bg-blue-700"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- GLOBAL PLATFORM FOOTER SECTION -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-xs py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Institutional Scope</h4>
+                    <ul class="space-y-1.5">
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Wealth Management</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Private Asset Alternatives</a></li>
+                        <li><a href="#" onclick="navigateTo('plans')" class="hover:text-white transition-colors">Structured Compounding Packages</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Resource Gateway</h4>
+                    <ul class="space-y-1.5">
+                        <li><a href="#" onclick="navigateTo('faq')" class="hover:text-white transition-colors">System FAQ Library</a></li>
+                        <li><a href="#" onclick="navigateTo('blog')" class="hover:text-white transition-colors">Market Intelligence Briefings</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-white transition-colors text-blue-400 font-medium">Verify Network Wallets</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Corporate Profiles</h4>
+                    <ul class="space-y-1.5">
+                        <li><a href="#" onclick="navigateTo('about')" class="hover:text-white transition-colors">Strategic Heritage</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-white transition-colors">Global Territories Office</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Corporate Network Connectivity</h4>
+                    <div class="flex space-x-3 mb-4 text-slate-400">
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="globe" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-slate-800 my-6">
+            <div class="space-y-3 text-[11px] text-slate-500 leading-relaxed">
+                <p>Issued by Schroders Investment Management Framework Systems. Authorized and completely regulated under compliance parameters of international asset protection management architectures.</p>
+                <p>© 2026 Schroders Investments. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- SINGLE PAGE APPLICATION INTERACTIVE ENGINE LOGIC -->
+    <script>
+        // Core Client-Side Router Implementation
+        function navigateTo(viewId) {
+            // Hide all routing view panels
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            // Show requested view container
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+                // Auto-scroll screen window up smoothly to optimize alignment
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Toggle visibility state for Responsive Mobile Navigation Panel menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Interactive Live-Chat Widget Framework Simulation UI toggle
+        function toggleLiveChat() {
+            const chatBox = document.getElementById('live-chat-box');
+            chatBox.classList.toggle('hidden');
+            if (!chatBox.classList.contains('hidden')) {
+                chatBox.style.display = 'flex';
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const container = document.getElementById('chat-messages');
+            if (input.value.trim() !== "") {
+                // User text generation bubble
+                const userMsg = document.createElement('div');
+                userMsg.className = "bg-blue-600 text-white p-2.5 rounded self-end max-w-[85%] ml-auto text-right";
+                userMsg.textContent = input.value;
+                container.appendChild(userMsg);
+                
+                const userVal = input.value;
+                input.value = "";
+                container.scrollTop = container.scrollHeight;
+
+                // Automated professional reply stack simulation timeout trigger
+                setTimeout(() => {
+                    const trackingReply = document.createElement('div');
+                    trackingReply.className = "bg-white p-2.5 rounded border border-slate-200 max-w-[85%] text-slate-700";
+                    trackingReply.textContent = "Thank you for confirming your deployment requirements. Your inquiry parameters have been dispatched to our primary financial underwriting division.";
+                    container.appendChild(trackingReply);
+                    container.scrollTop = container.scrollHeight;
+                }, 1200);
+            }
+        }
+
+        // Dedicated Institutional Wallet Key-Value Database Map
+        const walletAddressRegistry = {
+            btc: "1HnmFGoA4UGFuMCP9DrRUpNP8x1FrGbnDC",
+            usdt_trc: "THG2WgaEf4fzUHbeh56Q8GmYXg6rNomfuy",
+            eth: "0xa293108590e799e487af1d27a6a5960da7fa014c",
+            usdt_bep: "0xa293108590e799e487af1d27a6a5960da7fa014c"
+        };
+
+        // Reactively swap displayed text inside modal layout based on choice selected
+        function updateCryptoAddress() {
+            const selector = document.getElementById('crypto-selector');
+            const selectedNetwork = selector.value;
+            const addressInput = document.getElementById('wallet-address-input');
+            
+            if (walletAddressRegistry[selectedNetwork]) {
+                addressInput.value = walletAddressRegistry[selectedNetwork];
+            }
+        }
+
+        // Copy wallet data strings into clip tracking storage safely
+        function copyWalletAddress() {
+            const targetField = document.getElementById('wallet-address-input');
+            targetField.select();
+            targetField.setSelectionRange(0, 99999); // Legacy standard browser failsafe configurations
+            navigator.clipboard.writeText(targetField.value);
+            alert("Wallet address successfully copied to clipboard: " + targetField.value);
+        }
+
+        // Open custom payment interactive dialog window overlay elements
+        function openDepositModal() {
+            document.getElementById('deposit-modal').style.display = 'flex';
+        }
+
+        // Close custom payment interactive dialog window overlay elements
+        function closeDepositModal() {
+            document.getElementById('deposit-modal').style.display = 'none';
+        }
+
+        // Initialize Lucide Vector icons instantly upon execution lifecycle sequence
+        document.addEventListener("DOMContentLoaded", function() {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
